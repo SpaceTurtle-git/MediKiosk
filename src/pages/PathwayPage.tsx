@@ -30,7 +30,7 @@ export default function PathwayPage() {
             <p className="mt-5 text-2xl font-extrabold text-ink">{t(lang, "pathwayAyush")}</p>
           </SelectableCard>
         </div>
-        <div className="mt-10 flex justify-between gap-4">
+        <div className="kiosk-actions mt-10">
           <Button variant="ghost" onClick={() => navigate("/abha")}>{t(lang, "back")}</Button>
           <Button size="lg" disabled={!state.pathway} onClick={() => navigate("/demographics")}>{t(lang, "continueBtn")}</Button>
         </div>

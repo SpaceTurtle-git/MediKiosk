@@ -21,12 +21,12 @@ export default function Welcome() {
 
   return (
     <div className="kiosk-page flex min-h-screen flex-col">
-      <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-8 pt-8">
+      <header className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-4 px-6 pt-6 sm:px-8 sm:pt-8">
         <Logo />
         <LanguageSelector compact value={lang} onChange={(l) => setState((s) => ({ ...s, language: l }))} />
       </header>
 
-      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-8 py-10 text-center">
+      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-6 py-8 text-center sm:px-8 sm:py-10">
         <p className="mb-3 text-sm font-extrabold uppercase tracking-[0.3em] text-white/75">MediKiosk</p>
         <h1 className="font-display text-5xl font-extrabold tracking-tight sm:text-7xl">WELCOME</h1>
         <p className="mt-4 max-w-2xl text-lg font-semibold text-white/85 sm:text-xl">{t(lang, "heroSubtitle")}</p>

@@ -110,11 +110,11 @@ export default function ABHAPage() {
           )}
         </div>
 
-        <div className="mt-8 flex items-center justify-between">
+        <div className="kiosk-actions mt-8">
           <Button variant="ghost" onClick={() => navigate("/consent")}>
             {t(lang, "back")}
           </Button>
-          <div className="flex items-center gap-4">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-3">
             {!state.abhaLinked && (
               <button
                 onClick={proceed}

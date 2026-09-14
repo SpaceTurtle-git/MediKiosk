@@ -9,7 +9,7 @@ export default function MedicalSummary({ summary, note }: MedicalSummaryProps) {
   const blocks = summary.split(/\n\n+/).filter(Boolean);
 
   return (
-    <div className="card p-6">
+    <div className="card p-6 text-slate-900">
       <div className="mb-4 flex items-center gap-2 text-teal-600">
         <FileCheck size={18} />
         <span className="text-xs font-semibold uppercase tracking-wide">{note}</span>
@@ -23,13 +23,13 @@ export default function MedicalSummary({ summary, note }: MedicalSummaryProps) {
             <div key={i}>
               {isHeading ? (
                 <>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-ink-faint">{heading}</p>
-                  <p className="mt-1 whitespace-pre-line text-[15px] leading-relaxed text-ink">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{heading}</p>
+                  <p className="mt-1 whitespace-pre-line text-[15px] leading-relaxed text-slate-900">
                     {lines.slice(1).join("\n")}
                   </p>
                 </>
               ) : (
-                <p className="whitespace-pre-line text-[15px] leading-relaxed text-ink">{block}</p>
+                <p className="whitespace-pre-line text-[15px] leading-relaxed text-slate-900">{block}</p>
               )}
             </div>
           );

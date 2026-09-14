@@ -153,8 +153,8 @@ export default function DoctorDashboard() {
   );
 
   return (
-    <div className="min-h-screen kiosk-page">
-      <header className="border-b border-line bg-white/10">
+    <div className="doctor-dashboard min-h-screen bg-paper">
+      <header className="border-b border-line bg-paper-raised">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
           <div className="flex items-center gap-4">
             {selected ? (
@@ -170,7 +170,7 @@ export default function DoctorDashboard() {
           </div>
           <button
             onClick={() => navigate("/")}
-            className="touch-target text-sm font-medium text-teal-700 hover:text-teal-800"
+            className="touch-target rounded-xl px-4 py-2 text-sm font-semibold text-sky-950 transition hover:bg-sky-100 active:scale-[0.98]"
           >
             Exit dashboard
           </button>
@@ -197,7 +197,7 @@ export default function DoctorDashboard() {
                     setSelectedId(p.id);
                     setActiveTab("summary");
                   }}
-                  className="card flex w-full items-center justify-between gap-4 p-4 text-left transition-colors hover:border-teal-300"
+                  className="card flex w-full items-center justify-between gap-4 p-4 text-left text-slate-900 transition-all hover:border-sky-400 hover:shadow-md active:scale-[0.995]"
                 >
                   <div className="flex items-center gap-4">
                     <div className="flex h-11 w-11 items-center justify-center rounded-full bg-teal-50 font-display text-base font-semibold text-teal-700">
@@ -230,7 +230,7 @@ export default function DoctorDashboard() {
           </>
         ) : (
           <div className="mt-6">
-            <div className="card flex flex-wrap items-center justify-between gap-4 p-5">
+            <div className="card flex flex-wrap items-center justify-between gap-4 p-5 text-slate-900">
               <div>
                 <p className="font-display text-xl font-semibold text-ink">
                   {selected.name} <span className="text-base font-normal text-ink-faint">· {selected.queueNumber}</span>
@@ -258,8 +258,10 @@ export default function DoctorDashboard() {
                 <button
                   key={key}
                   onClick={() => setActiveTab(key)}
-                  className={`touch-target inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                    activeTab === key ? "bg-teal-500 text-white" : "bg-white text-ink-soft border border-line hover:bg-teal-50"
+                  className={`touch-target inline-flex min-h-[48px] items-center gap-1.5 rounded-xl border px-4 py-2 text-sm font-semibold transition-all active:scale-[0.97] ${
+                    activeTab === key
+                      ? "border-sky-700 bg-sky-700 text-white shadow-md"
+                      : "border-slate-300 bg-white text-slate-800 hover:border-sky-400 hover:bg-sky-50"
                   }`}
                 >
                   <Icon size={14} />
@@ -283,7 +285,7 @@ export default function DoctorDashboard() {
                 </div>
               )}
               {activeTab === "symptoms" && (
-                <div className="card p-5 text-[15px] text-ink">
+                <div className="card p-5 text-[15px] text-slate-900">
                   <p className="text-xs font-semibold uppercase tracking-wide text-ink-faint">Complaint</p>
                   <p className="mt-1">{selected.complaint}</p>
                   <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-ink-faint">Symptoms</p>
@@ -291,7 +293,7 @@ export default function DoctorDashboard() {
                 </div>
               )}
               {activeTab === "medications" && (
-                <div className="card p-5 text-[15px] text-ink">
+                <div className="card p-5 text-[15px] text-slate-900">
                   <p className="text-xs font-semibold uppercase tracking-wide text-ink-faint">Medications</p>
                   <p className="mt-1">{selected.medications}</p>
                   <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-ink-faint">Allergies</p>
@@ -300,9 +302,9 @@ export default function DoctorDashboard() {
               )}
               {activeTab === "notes" && (
                 <div className="space-y-4">
-                  <div className="card p-5 text-[15px] leading-relaxed text-ink">{selected.additionalNotes}</div>
+                  <div className="card p-5 text-[15px] leading-relaxed text-slate-900">{selected.additionalNotes}</div>
                   {ambientNote && (
-                    <div className="card p-5">
+                    <div className="card p-5 text-slate-900">
                       <div className="flex items-center gap-2 text-teal-600">
                         <Radio size={15} />
                         <span className="text-xs font-semibold uppercase tracking-wide">
@@ -317,7 +319,7 @@ export default function DoctorDashboard() {
                 </div>
               )}
               {activeTab === "documents" && (
-                <div className="card p-5">
+                <div className="card p-5 text-slate-900">
                   {selected.documents.length === 0 ? (
                     <p className="text-sm text-ink-faint">No documents uploaded.</p>
                   ) : (
@@ -339,7 +341,7 @@ export default function DoctorDashboard() {
                           </div>
                           <button
                             onClick={() => setViewingDoc(doc)}
-                            className="touch-target flex shrink-0 items-center gap-1.5 rounded-full border border-teal-200 px-3.5 py-2 text-xs font-semibold text-teal-700 hover:bg-teal-50"
+                            className="touch-target flex shrink-0 items-center gap-1.5 rounded-xl border border-sky-200 bg-white px-3.5 py-2 text-xs font-semibold text-sky-800 transition hover:bg-sky-50 active:scale-[0.97]"
                           >
                             <Eye size={13} />
                             {t(lang, "documentView")}
@@ -358,7 +360,7 @@ export default function DoctorDashboard() {
                 />
               )}
               {activeTab === "ainotes" && (
-                <div className="card p-5 text-[15px] leading-relaxed text-ink">{selected.aiNotes}</div>
+                <div className="card p-5 text-[15px] leading-relaxed text-slate-900">{selected.aiNotes}</div>
               )}
             </div>
           </div>
@@ -387,7 +389,7 @@ function StatCard({
   tone?: "default" | "danger";
 }) {
   return (
-    <div className="card p-4">
+    <div className="card p-4 text-slate-900">
       <div
         className={`flex h-9 w-9 items-center justify-center rounded-lg ${
           tone === "danger" ? "bg-signal-redBg text-signal-red" : "bg-teal-50 text-teal-600"

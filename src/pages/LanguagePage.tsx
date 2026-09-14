@@ -20,7 +20,7 @@ export default function LanguagePage() {
           <p className="mt-3 text-lg text-white/80">{t(lang, "chooseLanguageSub")}</p>
         </div>
         <div className="mt-9"><LanguageSelector value={lang} onChange={(l) => setState((s) => ({ ...s, language: l }))} /></div>
-        <div className="mt-10 flex justify-between gap-4">
+        <div className="kiosk-actions mt-10">
           <Button variant="ghost" onClick={() => navigate("/")}>{t(lang, "back")}</Button>
           <Button size="lg" onClick={() => navigate("/mode")}>{t(lang, "continueBtn")}</Button>
         </div>

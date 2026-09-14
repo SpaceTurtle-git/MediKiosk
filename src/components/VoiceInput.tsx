@@ -100,7 +100,7 @@ export default function VoiceInput({ language, onTranscript, label, listeningLab
     <button
       type="button"
       onClick={toggleListening}
-      className={`touch-target relative flex min-h-[76px] w-full shrink-0 items-center justify-center gap-3 rounded-2xl border-2 border-cyan-300 bg-cyan-200 text-sky-900 shadow-[0_5px_0_#0879b8] transition-all hover:bg-cyan-100 active:translate-y-0.5 active:shadow-[0_2px_0_#0879b8] ${className}`}
+      className={`kiosk-button touch-target relative flex min-h-[76px] w-full min-w-0 shrink-0 items-center justify-center gap-3 rounded-2xl border-2 border-cyan-300 bg-cyan-200 text-sky-900 shadow-[0_5px_0_#0879b8] transition-all hover:bg-cyan-100 active:translate-y-[3px] active:shadow-[0_2px_0_#0879b8] ${listening ? "bg-cyan-100 ring-4 ring-white/50" : ""} ${className}`}
       aria-label={listening ? listeningLabel : label}
       aria-pressed={listening}
     >
@@ -118,7 +118,7 @@ export function SpeakButton({ text, language }: { text: string; language: Langua
     <button
       type="button"
       onClick={() => speakText(text, language)}
-      className="touch-target flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-white/50 bg-white/15 text-white hover:bg-white/25"
+      className="touch-target flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-white/60 bg-white/15 text-white transition-all hover:bg-white/25 active:scale-95"
       aria-label="Hear this question read aloud"
     >
       <Volume2 size={23} />

@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -16,19 +16,38 @@ body {
   background: #087fc4;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255,255,255,.45) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
 }
 
 :focus-visible {
-  outline: 4px solid rgba(255,255,255,.9);
+  outline: 4px solid rgba(255, 255, 255, 0.95);
   outline-offset: 3px;
   border-radius: 8px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
@@ -40,65 +59,284 @@ body {
   min-width: 48px;
 }
 
-/* The patient-facing application is intentionally styled like a dedicated
-   hospital kiosk: bright blue/cyan screen, dark bezel, oversized controls. */
 .kiosk-page {
-  min-height: 100vh;
+  font-family: "Manrope", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
   color: white;
   background:
-    radial-gradient(circle at 50% -10%, rgba(255,255,255,.18), transparent 34%),
+    radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.18), transparent 34%),
     linear-gradient(135deg, #0586d1 0%, #0baee3 52%, #20d1d8 100%);
   box-shadow: inset 0 0 0 12px #171a1f, inset 0 0 0 16px #3a3f46;
 }
 
-.kiosk-page .text-ink { color: white !important; }
-.kiosk-page .text-ink-soft { color: rgba(255,255,255,.84) !important; }
-.kiosk-page .text-ink-faint { color: rgba(255,255,255,.68) !important; }
-.kiosk-page .border-line { border-color: rgba(255,255,255,.35) !important; }
-.kiosk-page .bg-white\/10 { background-color: rgba(255,255,255,.10) !important; }
+.kiosk-page .text-ink {
+  color: white !important;
+}
+
+.kiosk-page .text-ink-soft {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.kiosk-page .text-ink-faint {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+.kiosk-page .border-line {
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
 
 .kiosk-page header {
   position: relative;
-  z-index: 2;
+  z-index: 10;
 }
 
 .kiosk-page .card {
   @apply bg-cyan-100 border-2 border-cyan-200 rounded-3xl;
   color: #063a63;
-  box-shadow: 0 8px 0 rgba(5, 67, 111, .35), 0 18px 34px rgba(2, 54, 92, .18);
+  box-shadow: 0 7px 0 rgba(5, 67, 111, 0.32), 0 18px 34px rgba(2, 54, 92, 0.16);
 }
 
-.kiosk-page .card .text-ink { color: #063a63 !important; }
-.kiosk-page .card .text-ink-soft { color: #1e5777 !important; }
-.kiosk-page .card .text-ink-faint { color: #39718f !important; }
+.kiosk-page .card .text-ink {
+  color: #063a63 !important;
+}
 
-.kiosk-page input,
+.kiosk-page .card .text-ink-soft {
+  color: #1e5777 !important;
+}
+
+.kiosk-page .card .text-ink-faint {
+  color: #39718f !important;
+}
+
+.kiosk-page input:not([type="checkbox"]):not([type="radio"]),
 .kiosk-page textarea,
 .kiosk-page select {
+  width: 100%;
+  max-width: 100%;
   border-width: 2px !important;
-  border-color: rgba(5, 72, 112, .22) !important;
-  background: rgba(255,255,255,.96) !important;
+  border-color: rgba(5, 72, 112, 0.24) !important;
+  background: rgba(255, 255, 255, 0.98) !important;
   color: #073d64 !important;
   border-radius: 1.25rem !important;
   min-height: 60px;
 }
 
-.kiosk-page input::placeholder,
-.kiosk-page textarea::placeholder { color: #6a91a7 !important; }
-
-.kiosk-page .font-display {
-  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  font-weight: 800;
-  letter-spacing: .01em;
+/* Never turn checkbox/radio controls into full-width text fields. */
+.kiosk-page input[type="checkbox"],
+.kiosk-page input[type="radio"] {
+  width: 32px !important;
+  min-width: 32px !important;
+  max-width: 32px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  flex: 0 0 32px;
+  border-radius: 0.45rem !important;
+  background: white !important;
+  color: #0369a1 !important;
 }
 
-/* Keep doctor dashboard readable while giving it the same visual language. */
-.kiosk-page .bg-signal-redBg { background-color: #fee2e2 !important; }
+.kiosk-page .kiosk-control-label {
+  color: #063a63 !important;
+}
 
-/* Large kiosk titles. */
-.kiosk-page h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.08; }
-.kiosk-page h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); }
+.kiosk-page .kiosk-control-label .text-ink {
+  color: #063a63 !important;
+}
+
+
+.kiosk-page input:not([type="checkbox"]):not([type="radio"])::placeholder,
+.kiosk-page textarea::placeholder {
+  color: #6a91a7 !important;
+  opacity: 1;
+}
+
+.kiosk-page input:not([type="checkbox"]):not([type="radio"]):focus,
+.kiosk-page textarea:focus,
+.kiosk-page select:focus {
+  border-color: #0369a1 !important;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.18);
+}
+
+.kiosk-page .font-display {
+  font-family: "Manrope", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.kiosk-page h1,
+.kiosk-page h2,
+.kiosk-page h3,
+.kiosk-page p {
+  overflow-wrap: anywhere;
+}
+
+.kiosk-page h1 {
+  line-height: 1.1;
+}
+
+.kiosk-page h2 {
+  line-height: 1.15;
+}
+
+/* Strong, visible touch feedback. */
+.kiosk-button:not(:disabled):active,
+.kiosk-selectable:not(:disabled):active,
+.kiosk-language-option:not(:disabled):active {
+  filter: brightness(0.96);
+}
+
+.kiosk-selectable.selected {
+  background: #a5f3fc !important;
+  border-color: #0284c7 !important;
+  box-shadow: 0 4px 0 #0879b8, 0 0 0 4px rgba(103, 232, 249, 0.48) !important;
+}
+
+.kiosk-selectable:disabled {
+  cursor: not-allowed;
+}
+
+/* The compact language control has its own high-contrast palette so it is
+   never affected by the white kiosk text rules. */
+.kiosk-language-selector {
+  color: #0c4a6e;
+  flex-wrap: nowrap;
+}
+
+.kiosk-language-option {
+  color: #082f49 !important;
+  font-family: "Manrope", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+}
+
+.kiosk-language-option[aria-pressed="true"] {
+  color: #ffffff !important;
+}
+
+.kiosk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.kiosk-actions > * {
+  min-width: 0;
+}
+
+.kiosk-actions > button {
+  flex: 1 1 180px;
+}
+
+.kiosk-safe-content {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
 
 @media (max-width: 640px) {
-  .kiosk-page { box-shadow: inset 0 0 0 7px #171a1f, inset 0 0 0 10px #3a3f46; }
+  .kiosk-page {
+    box-shadow: inset 0 0 0 7px #171a1f, inset 0 0 0 10px #3a3f46;
+  }
+
+  .kiosk-language-selector {
+    gap: 0.15rem;
+    padding: 0.25rem;
+    border-radius: 1rem;
+  }
+
+  .kiosk-language-selector > svg {
+    display: none;
+  }
+
+  .kiosk-language-option {
+    min-width: 48px;
+    min-height: 44px;
+    padding-left: 0.55rem;
+    padding-right: 0.55rem;
+    font-size: 0.8rem;
+  }
+
+  .kiosk-actions > button {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 641px) {
+  .kiosk-page main {
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+
+  .kiosk-page .card {
+    box-shadow: 0 5px 0 rgba(5, 67, 111, 0.28), 0 12px 24px rgba(2, 54, 92, 0.14);
+  }
+}
+
+
+/* -------------------------------------------------------------
+   Doctor dashboard contrast fixes
+   Keep patient kiosk screens bright/white, but make every
+   dashboard control readable on its light cards.
+   ------------------------------------------------------------- */
+.doctor-dashboard {
+  color: #0f172a;
+}
+
+.doctor-dashboard .card {
+  color: #0f172a;
+}
+
+.doctor-dashboard button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.doctor-dashboard button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.doctor-dashboard .text-ink,
+.doctor-dashboard .text-ink-soft,
+.doctor-dashboard .text-ink-faint {
+  color: #0f172a !important;
+}
+
+.doctor-dashboard .text-teal-600,
+.doctor-dashboard .text-teal-700 {
+  color: #075985 !important;
+}
+
+.doctor-dashboard .bg-white {
+  color: #0f172a;
+}
+
+.doctor-dashboard .bg-white.text-ink-soft,
+.doctor-dashboard .bg-white.text-ink,
+.doctor-dashboard .bg-white.text-ink-faint {
+  color: #1e293b !important;
+}
+
+.doctor-dashboard h1,
+.doctor-dashboard h2,
+.doctor-dashboard h3,
+.doctor-dashboard p,
+.doctor-dashboard span {
+  overflow-wrap: anywhere;
+}
+
+.doctor-dashboard .kiosk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 700px) {
+  .doctor-dashboard main {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .doctor-dashboard .card {
+    max-width: 100%;
+  }
 }

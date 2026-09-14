@@ -33,7 +33,7 @@ export default function InteractionModePage() {
             <p className="mt-5 text-2xl font-extrabold text-ink">{t(lang, "voiceTitle")}</p>
           </SelectableCard>
         </div>
-        <div className="mt-10 flex justify-between gap-4">
+        <div className="kiosk-actions mt-10">
           <Button variant="ghost" onClick={() => navigate("/language")}>{t(lang, "back")}</Button>
           <Button size="lg" disabled={!state.interactionMode} onClick={() => navigate("/consent")}>{t(lang, "continueBtn")}</Button>
         </div>

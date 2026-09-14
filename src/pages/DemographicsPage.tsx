@@ -39,7 +39,7 @@ export default function DemographicsPage() {
             </div>
           </div>
         </div>
-        <div className="mt-9 flex justify-between gap-4">
+        <div className="kiosk-actions mt-9">
           <Button variant="ghost" onClick={() => navigate("/pathway")}>{t(lang, "back")}</Button>
           <Button size="lg" disabled={!canContinue} onClick={() => navigate("/intake")}>{t(lang, "continueBtn")}</Button>
         </div>

@@ -57,7 +57,7 @@ export default function Complete() {
 
         <p className="mt-6 text-sm text-ink-soft">{t(lang, "proceedWaiting")}</p>
 
-        <div className="mt-8 flex gap-3">
+        <div className="kiosk-actions mt-8 w-full max-w-lg">
           <Button variant="secondary" onClick={startAnother}>
             {t(lang, "startNew")}
           </Button>

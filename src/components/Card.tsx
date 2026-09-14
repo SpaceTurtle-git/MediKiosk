@@ -22,12 +22,19 @@ interface SelectableCardProps extends React.ButtonHTMLAttributes<HTMLButtonEleme
   selected?: boolean;
 }
 
-export function SelectableCard({ selected, className = "", children, ...props }: SelectableCardProps) {
+export function SelectableCard({
+  selected,
+  className = "",
+  children,
+  ...props
+}: SelectableCardProps) {
   return (
     <button
       type="button"
-      className={`card touch-target w-full p-6 text-left transition-all duration-150 hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0 ${
-        selected ? "border-sky-500 ring-4 ring-cyan-300/60" : ""
+      className={`kiosk-selectable card touch-target w-full min-w-0 p-6 text-left transition-all duration-150 select-none hover:-translate-y-0.5 hover:shadow-xl active:translate-y-[3px] active:shadow-[0_2px_0_rgba(5,67,111,.35)] ${
+        selected
+          ? "selected border-sky-500 ring-4 ring-cyan-300/70 -translate-y-0.5"
+          : ""
       } ${className}`}
       aria-pressed={selected}
       {...props}
