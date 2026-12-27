@@ -2,6 +2,8 @@
 
 **AI-assisted, multilingual patient case-taking kiosk — lightweight prototype for Smart India Hackathon 2026, Problem Statement 26047 ("Patient Case-Taking Software"), Ministry of AYUSH.**
 
+<img width="1627" height="907" alt="image" src="https://github.com/user-attachments/assets/a24c4319-e57b-477b-87ad-f2208acdd43b" />
+
 > This is a **demonstration prototype**, not a production medical system. It does not connect to OpenEMR, ABHA, FHIR, or any hospital database. It does not diagnose, prescribe, or provide medical advice. See [Disclaimer](#disclaimer).
 
 ---
